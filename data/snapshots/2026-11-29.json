@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-29",
+ "generated_at": "2026-11-29T22:56:14.498511Z",
+ "opportunities": [
+  {
+   "key": "kalshi:KXCOMPANYACTIONMERGER-27-27APR01",
+   "ticker": "SPCX",
+   "signal": "event",
+   "question": "Will Tesla or SpaceX announce a definitive, binding agreement for Tesla to acquire SpaceX, SpaceX to acquire Tesla, or the two entities to merge or combine in any structure that results in a transfer of controlling interest or consolidation of the two entities under common corporate ownership before Apr 1, 2027? \u2014 Before Apr 1, 2027",
+   "url": "https://kalshi.com/markets/kxcompanyactionmerger",
+   "platform": "kalshi",
+   "score": 1.289,
+   "stock_side": -1,
+   "stock_price": 133.59,
+   "bench_price": 728.32,
+   "trade_side": null,
+   "entry": null,
+   "market_prob": 0.815
+  }
+ ]
+}

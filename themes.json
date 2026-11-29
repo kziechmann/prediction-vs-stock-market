@@ -46,7 +46,10 @@
         "\\bblock",
         "tighten"
       ],
-      "impact_pct": 0.05
+      "impact_pct": 0.05,
+      "exclude": [
+        "\\bornn\\b|gpu rental"
+      ]
     },
     {
       "id": "drug_pricing",
@@ -214,7 +217,10 @@
         "\\blower",
         "ceasefire",
         "\\bpeace",
-        "\\blift"
+        "\\blift",
+        "transit calls",
+        "returns? to normal",
+        "\\breopen"
       ],
       "impact_pct": 0.04,
       "exclude": [

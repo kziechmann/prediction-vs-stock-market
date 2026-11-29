@@ -1,26 +1,36 @@
 {
   "_doc": "Analyst judgments that persist across weekly scans. 'markets' is keyed by the 'key' field in data/latest.json (e.g. 'polymarket:12345', 'kalshi:KXTICKER-26DEC31'): direction (+1 YES is good for the stock or sector ETF, -1 bad), impact_pct (move if YES fully resolves, e.g. 0.06), ticker (override the linked ticker), category (override classification), ignore (true drops the market), verdict (actionable | watch | priced-in | noise | mapping-error), thesis (1-3 sentences), updated (YYYY-MM-DD). by_ticker ({TICKER: {direction, impact_pct}}) sets different values per linked company, e.g. merger target vs acquirer; impact_pct 0 is respected. Market-level direction/impact also apply when the market is netted into a theme. 'themes' is keyed by theme id from themes.json: impact_pct (default for its markets), verdict, thesis, ignore, updated. 'tickers': implied_vol (annualized options-implied vol, e.g. 0.55, replaces realized vol for price bets), next_earnings (YYYY-MM-DD), note.",
-  "updated": "2026-11-22",
+  "updated": "2026-11-29",
   "themes": {
     "crypto_policy": {
-      "verdict": "watch",
-      "updated": "2026-11-22",
-      "thesis": "Market-structure bill by mid-2027 at 5% (-5 pts); implied -0.3% for BITQ. BITQ fell 20% this week with crypto prices (BTC dip-to-$55K odds +22 pts), not legislation. Revisit if a Senate vote is scheduled."
+      "verdict": "priced-in",
+      "updated": "2026-11-29",
+      "thesis": "Market-structure bill before Oct 1, 2027 fell 12 pts to 11%, implying -0.7%; BITQ is 13.5% behind SPY over 30 days, driven by coin prices."
     },
     "defense": {
-      "verdict": "watch",
-      "updated": "2026-11-22",
-      "thesis": "Ukraine ceasefire (-9 pts to 8.5%) and peace-referendum (-6 pts) odds fell, mildly supportive for defense; netted they imply +0.4% for ITA, which lagged SPY by 0.7%. Gap under 1%; ITA is up 5.5% vs SPY in 30 days, so the longer move is in."
+      "verdict": "priced-in",
+      "updated": "2026-11-29",
+      "thesis": "Ceasefire odds kept falling (Mar 31, 2027: -11 pts to 25.5%), implying +0.8% for ITA over 30 days; ITA beat SPY by 3.6% over the same window."
     },
     "oil_supply": {
-      "verdict": "priced-in",
-      "updated": "2026-11-22",
-      "thesis": "Oil-shock odds fell (WTI $90 in November -46 pts; Hormuz transit legs -22/-23 pts) and XLE already dropped 4.3% vs the market against -3.8% implied. Priced in."
+      "verdict": "watch",
+      "updated": "2026-11-29",
+      "thesis": "Fixed a direction error: YES on Hormuz 'more transit calls' or 'traffic returns to normal' is bearish for oil, so falling odds there are bullish for XLE. Hormuz traffic fell ~40% this month amid tanker attacks (Al Jazeera, CNBC), and Brent rose ~3% on the week, but XLE is still 10.8% behind SPY over 30 days. The weekly transit count is realized data that crude already trades, so the edge is small and short-dated."
     },
     "ai_rules": {
       "verdict": "noise",
       "updated": "2026-11-22",
       "thesis": "Federal AI-safety bill before 2027 slipped 5 pts to 6%; implied effect on AIQ is ~0.1%, swamped by the AI-stock selloff."
+    },
+    "import_tariffs": {
+      "verdict": "mapping-error",
+      "updated": "2026-11-29",
+      "thesis": "Only netted market is a Canadian aluminum tariff ladder, which doesn't map to retail importers."
+    },
+    "chips_china": {
+      "verdict": "mapping-error",
+      "updated": "2026-11-29",
+      "thesis": "Only netted market was a GPU rental-price index matched on 'H200'; excluded in themes.json."
     }
   },
   "markets": {
@@ -213,76 +223,76 @@
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-21",
-      "thesis": "Talks reported advancing (Bloomberg, Nov 12); an announcement could come in December. TSLA is up 15% vs the market in 30 days, more than the odds move implies for the target. Musk cautioned it is not a certainty."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "polymarket:3585429": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-21",
-      "thesis": "Talks reported advancing (Bloomberg, Nov 12); an announcement could come in December. TSLA is up 15% vs the market in 30 days, more than the odds move implies for the target. Musk cautioned it is not a certainty."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "polymarket:3585430": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-21",
-      "thesis": "Talks reported advancing (Bloomberg, Nov 12); an announcement could come in December. TSLA is up 15% vs the market in 30 days, more than the odds move implies for the target. Musk cautioned it is not a certainty."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "polymarket:3585431": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-21",
-      "thesis": "Talks reported advancing (Bloomberg, Nov 12); an announcement could come in December. TSLA is up 15% vs the market in 30 days, more than the odds move implies for the target. Musk cautioned it is not a certainty."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "polymarket:3585432": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-21",
-      "thesis": "Talks reported advancing (Bloomberg, Nov 12); an announcement could come in December. TSLA is up 15% vs the market in 30 days, more than the odds move implies for the target. Musk cautioned it is not a certainty."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "polymarket:1390948": {
       "direction": 1,
@@ -391,76 +401,76 @@
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-22",
-      "thesis": "Reports (Bloomberg, Nov 12) say SpaceX would absorb Tesla in an all-stock deal, possibly announced in December; China operations and political scrutiny are hurdles, and Tesla's shareholder meeting is Dec 3. Kalshi's Apr/May legs fell ~14 pts while Polymarket's equivalents were flat, so the dip looks like thin-book noise. TSLA is up 14.5% vs the market in 30 days, more than the odds imply."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAR01": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-22",
-      "thesis": "Reports (Bloomberg, Nov 12) say SpaceX would absorb Tesla in an all-stock deal, possibly announced in December; China operations and political scrutiny are hurdles, and Tesla's shareholder meeting is Dec 3. Kalshi's Apr/May legs fell ~14 pts while Polymarket's equivalents were flat, so the dip looks like thin-book noise. TSLA is up 14.5% vs the market in 30 days, more than the odds imply."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27APR01": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-22",
-      "thesis": "Reports (Bloomberg, Nov 12) say SpaceX would absorb Tesla in an all-stock deal, possibly announced in December; China operations and political scrutiny are hurdles, and Tesla's shareholder meeting is Dec 3. Kalshi's Apr/May legs fell ~14 pts while Polymarket's equivalents were flat, so the dip looks like thin-book noise. TSLA is up 14.5% vs the market in 30 days, more than the odds imply."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAY01": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-22",
-      "thesis": "Reports (Bloomberg, Nov 12) say SpaceX would absorb Tesla in an all-stock deal, possibly announced in December; China operations and political scrutiny are hurdles, and Tesla's shareholder meeting is Dec 3. Kalshi's Apr/May legs fell ~14 pts while Polymarket's equivalents were flat, so the dip looks like thin-book noise. TSLA is up 14.5% vs the market in 30 days, more than the odds imply."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-28JAN01": {
       "by_ticker": {
         "TSLA": {
           "direction": 1,
-          "impact_pct": 0.08
+          "impact_pct": 0.1
         },
         "SPCX": {
           "direction": -1,
-          "impact_pct": 0.03
+          "impact_pct": 0.04
         }
       },
       "verdict": "priced-in",
-      "updated": "2026-11-22",
-      "thesis": "Reports (Bloomberg, Nov 12) say SpaceX would absorb Tesla in an all-stock deal, possibly announced in December; China operations and political scrutiny are hurdles, and Tesla's shareholder meeting is Dec 3. Kalshi's Apr/May legs fell ~14 pts while Polymarket's equivalents were flat, so the dip looks like thin-book noise. TSLA is up 14.5% vs the market in 30 days, more than the odds imply."
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
     },
     "kalshi:OAIAGI-27": {
       "ignore": true,
@@ -588,6 +598,206 @@
       "verdict": "noise",
       "thesis": "Huang personal follow-up; no clean read-through to NVDA.",
       "updated": "2026-11-22"
+    },
+    "kalshi:KXNDKOIL-27FEB26-T421.101": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "North Dakota annual production is a data-release market; it says little about oil prices or XLE.",
+      "updated": "2026-11-29"
+    },
+    "kalshi:KXCOMPANYACTIONMERGER-27-27JAN01": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
+    },
+    "kalshi:KXCOMPANYACTIONMERGER-27-26DEC01": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:5166847": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "GPU rental price index (Ornn H200) matched on 'H200'; it is about AI compute demand, not export controls.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:5166851": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "Ornn RTX 5090 GPU rental index, not RTX Corp.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:3728734": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "Sweden's Centre Party (C), not Citigroup.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:7126288": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "Section 232 aluminum tariff on Canada hits aluminum users (cans, autos, machinery), not the retail importers in XRT.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:5176941": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshots; immaterial to the stock.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:4664495": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshots; immaterial to the stock.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:4664520": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshots; immaterial to the stock.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:4664391": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshots; immaterial to the stock.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:3211306": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Chart and listener ranks are immaterial to Spotify.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:6367323": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Chart and listener ranks are immaterial to Spotify.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:7254828": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Whether a streamer finishes GTA VI is immaterial to Take-Two.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:7254824": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Whether a streamer finishes GTA VI is immaterial to Take-Two.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:1295977": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI hardware rumors are immaterial to MSFT.",
+      "updated": "2026-11-29"
+    },
+    "kalshi:KXSPACEXMARS-30": {
+      "direction": 1,
+      "impact_pct": 0.02,
+      "verdict": "noise",
+      "thesis": "Mars landing before 2030 is a long-dated milestone; the 9-pt drift is small next to the merger talk driving SPCX.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:1323320": {
+      "direction": 1,
+      "impact_pct": 0.01,
+      "verdict": "watch",
+      "thesis": "Odds of a US government stake in NVDA rose 14 pts to 18% with an unconfirmed 'AI national champion' report; Treasury previously ruled out a stake. Effect is ambiguous and small; watch for confirmation.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:3728735": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "Sweden's Left Party (V), not Visa.",
+      "updated": "2026-11-29"
+    },
+    "kalshi:KXJOINJENSENHUANG-27JAN-TSLA": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Successor/next-job legs for Huang are noise.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:6999519": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Tabloid follow-up on Huang.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:4664356": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshot; weak MSFT proxy.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:4664724": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshot; immaterial to Meta.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:2109513": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshot; weak MSFT proxy.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:3211405": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Chart rank; immaterial to Spotify.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:3211406": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Chart rank; immaterial to Spotify.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:6367316": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Listener rank; immaterial to Spotify.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:1295980": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI hardware rumors are immaterial to MSFT.",
+      "updated": "2026-11-29"
+    },
+    "polymarket:1295978": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI hardware rumors are immaterial to MSFT.",
+      "updated": "2026-11-29"
+    },
+    "kalshi:KXWAYMOCITY-26DEC-DET": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "One-city Waymo launch timing is immaterial for Alphabet.",
+      "updated": "2026-11-29"
     }
   },
   "tickers": {
