@@ -1,21 +1,21 @@
 {
   "_doc": "Analyst judgments that persist across weekly scans. 'markets' is keyed by the 'key' field in data/latest.json (e.g. 'polymarket:12345', 'kalshi:KXTICKER-26DEC31'): direction (+1 YES is good for the stock or sector ETF, -1 bad), impact_pct (move if YES fully resolves, e.g. 0.06), ticker (override the linked ticker), category (override classification), ignore (true drops the market), verdict (actionable | watch | priced-in | noise | mapping-error), thesis (1-3 sentences), updated (YYYY-MM-DD). by_ticker ({TICKER: {direction, impact_pct}}) sets different values per linked company, e.g. merger target vs acquirer; impact_pct 0 is respected. Market-level direction/impact also apply when the market is netted into a theme. 'themes' is keyed by theme id from themes.json: impact_pct (default for its markets), verdict, thesis, ignore, updated. 'tickers': implied_vol (annualized options-implied vol, e.g. 0.55, replaces realized vol for price bets), next_earnings (YYYY-MM-DD), note.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-06",
   "themes": {
     "crypto_policy": {
       "verdict": "priced-in",
-      "updated": "2026-11-29",
-      "thesis": "Market-structure bill before Oct 1, 2027 fell 12 pts to 11%, implying -0.7%; BITQ is 13.5% behind SPY over 30 days, driven by coin prices."
+      "updated": "2026-12-06",
+      "thesis": "Market-structure law before 2028 fell 5.5 pts to 15.5%, implying -0.3%; BITQ is 6.5% behind SPY this week and 19.7% behind over 30 days, driven by coin prices (BTC dip-to-$40K odds +44 pts)."
     },
     "defense": {
       "verdict": "priced-in",
-      "updated": "2026-11-29",
-      "thesis": "Ceasefire odds kept falling (Mar 31, 2027: -11 pts to 25.5%), implying +0.8% for ITA over 30 days; ITA beat SPY by 3.6% over the same window."
+      "updated": "2026-12-06",
+      "thesis": "Ceasefire odds fell again (energy ceasefire by Jun 30, 2027 -16 pts to 45.5%); implied +0.9% for ITA, which beat SPY by 4.0% this week. Priced in."
     },
     "oil_supply": {
-      "verdict": "watch",
-      "updated": "2026-11-29",
-      "thesis": "Fixed a direction error: YES on Hormuz 'more transit calls' or 'traffic returns to normal' is bearish for oil, so falling odds there are bullish for XLE. Hormuz traffic fell ~40% this month amid tanker attacks (Al Jazeera, CNBC), and Brent rose ~3% on the week, but XLE is still 10.8% behind SPY over 30 days. The weekly transit count is realized data that crude already trades, so the edge is small and short-dated."
+      "verdict": "priced-in",
+      "updated": "2026-12-06",
+      "thesis": "Odds of WTI above $90 on Dec 31 rose 14 pts to 46.5% and the Hormuz normalization odds fell; netted +1.0% for XLE, which beat SPY by 2.0% this week. Priced in. The Iran blockade continues ('US announces end of blockade by Dec 31' is at 7%)."
     },
     "ai_rules": {
       "verdict": "noise",
@@ -24,7 +24,7 @@
     },
     "import_tariffs": {
       "verdict": "mapping-error",
-      "updated": "2026-11-29",
+      "updated": "2026-12-06",
       "thesis": "Only netted market is a Canadian aluminum tariff ladder, which doesn't map to retail importers."
     },
     "chips_china": {
@@ -34,11 +34,6 @@
     }
   },
   "markets": {
-    "polymarket:6941726": {
-      "verdict": "watch",
-      "thesis": "NVDA closed $125.53 after a 14% drop on Nov 20. A $120 intraday low needs -4.4% in the ~4.5 sessions left (Thanksgiving week): about 59% on realized vol vs a 43c ask, a 15-pt edge. Below the 20-pt bar for short-dated trades, and only ~$6.7K has traded, so the price may not be reliable.",
-      "updated": "2026-11-21"
-    },
     "kalshi:KXHUANGTESTIFY-27JUL-26DEC": {
       "direction": -1,
       "impact_pct": 0.01,
@@ -58,13 +53,6 @@
       "impact_pct": 0.01,
       "verdict": "priced-in",
       "thesis": "Testimony odds rose with the scandal, but NVDA is already down 21% vs the market over 30 days; a hearing adds little.",
-      "updated": "2026-11-21"
-    },
-    "kalshi:KXNVDACEODATE-27-26DEC01": {
-      "direction": 1,
-      "impact_pct": 0.04,
-      "verdict": "priced-in",
-      "thesis": "Odds of a quick permanent-CEO pick fell (the board had not hired a search firm as of Nov 13). Longer uncertainty is negative, but worth perhaps 1% against a 21% drawdown driven more by the SEC report and the AI selloff.",
       "updated": "2026-11-21"
     },
     "kalshi:KXNVDACEODATE-27-26DEC16": {
@@ -230,9 +218,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "polymarket:3585429": {
       "by_ticker": {
@@ -245,9 +233,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "polymarket:3585430": {
       "by_ticker": {
@@ -260,9 +248,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "polymarket:3585431": {
       "by_ticker": {
@@ -275,9 +263,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "polymarket:3585432": {
       "by_ticker": {
@@ -290,9 +278,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "polymarket:1390948": {
       "direction": 1,
@@ -365,12 +353,6 @@
       "thesis": "Tabloid and personal follow-ups on Huang (affairs, divorce, where he goes next, other executives' exits): no clean read-through to NVDA.",
       "updated": "2026-11-22"
     },
-    "polymarket:6975335": {
-      "ignore": true,
-      "verdict": "noise",
-      "thesis": "Tabloid and personal follow-ups on Huang (affairs, divorce, where he goes next, other executives' exits): no clean read-through to NVDA.",
-      "updated": "2026-11-22"
-    },
     "polymarket:6975336": {
       "ignore": true,
       "verdict": "noise",
@@ -408,9 +390,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAR01": {
       "by_ticker": {
@@ -423,9 +405,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27APR01": {
       "by_ticker": {
@@ -438,9 +420,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAY01": {
       "by_ticker": {
@@ -453,9 +435,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-28JAN01": {
       "by_ticker": {
@@ -468,9 +450,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "kalshi:OAIAGI-27": {
       "ignore": true,
@@ -504,27 +486,6 @@
       "updated": "2026-11-22"
     },
     "polymarket:916716": {
-      "direction": 1,
-      "impact_pct": 0.005,
-      "verdict": "noise",
-      "thesis": "Launch-count and Starship-milestone markets: small, well-telegraphed operational news for SPCX; its 30-day move is driven by the Tesla merger talk.",
-      "updated": "2026-11-22"
-    },
-    "kalshi:KXSPACEXCOUNT-26NOV-7": {
-      "direction": 1,
-      "impact_pct": 0.005,
-      "verdict": "noise",
-      "thesis": "Launch-count and Starship-milestone markets: small, well-telegraphed operational news for SPCX; its 30-day move is driven by the Tesla merger talk.",
-      "updated": "2026-11-22"
-    },
-    "kalshi:KXSPACEXCOUNT-26NOV-8": {
-      "direction": 1,
-      "impact_pct": 0.005,
-      "verdict": "noise",
-      "thesis": "Launch-count and Starship-milestone markets: small, well-telegraphed operational news for SPCX; its 30-day move is driven by the Tesla merger talk.",
-      "updated": "2026-11-22"
-    },
-    "kalshi:KXSPACEXCOUNT-26NOV-9": {
       "direction": 1,
       "impact_pct": 0.005,
       "verdict": "noise",
@@ -616,24 +577,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
-    },
-    "kalshi:KXCOMPANYACTIONMERGER-27-26DEC01": {
-      "by_ticker": {
-        "TSLA": {
-          "direction": 1,
-          "impact_pct": 0.1
-        },
-        "SPCX": {
-          "direction": -1,
-          "impact_pct": 0.04
-        }
-      },
-      "verdict": "priced-in",
-      "thesis": "Talks continue on an all-stock deal, with the exchange ratio the open issue; reports say Tesla holders may need a ~20% premium. Bloomberg says an announcement could come in December, the WSJ says year-end or early 2027. No merger vote is on the Dec 3 Tesla meeting agenda. This week the odds rose 15-26 pts; TSLA beat SPY by 2.6% and SPCX lagged by 7.6%, about what a target premium paid in acquirer stock implies.",
-      "updated": "2026-11-29"
+      "verdict": "watch",
+      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
+      "updated": "2026-12-06"
     },
     "polymarket:5166847": {
       "ignore": true,
@@ -798,16 +744,224 @@
       "verdict": "noise",
       "thesis": "One-city Waymo launch timing is immaterial for Alphabet.",
       "updated": "2026-11-29"
+    },
+    "kalshi:KXJENSENOUT-26-01MAR27": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Huang is under congressional fire: a combative public Senate hearing Dec 3, House transcripts showing he couldn't recall Megaspeed details, and board investigations (Bloomberg, Dec 5). The DOJ says it has no evidence of a crime. CEO-exit odds rose 14-20 pts this week; at a 5% founder-exit impact that's about -1%, against NVDA's -7.7% vs SPY this week. Priced in.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXJENSENOUT-26-01JUL27": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Huang is under congressional fire: a combative public Senate hearing Dec 3, House transcripts showing he couldn't recall Megaspeed details, and board investigations (Bloomberg, Dec 5). The DOJ says it has no evidence of a crime. CEO-exit odds rose 14-20 pts this week; at a 5% founder-exit impact that's about -1%, against NVDA's -7.7% vs SPY this week. Priced in.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXJENSENOUT-26-01JAN28": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Huang is under congressional fire: a combative public Senate hearing Dec 3, House transcripts showing he couldn't recall Megaspeed details, and board investigations (Bloomberg, Dec 5). The DOJ says it has no evidence of a crime. CEO-exit odds rose 14-20 pts this week; at a 5% founder-exit impact that's about -1%, against NVDA's -7.7% vs SPY this week. Priced in.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7287078": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Huang is under congressional fire: a combative public Senate hearing Dec 3, House transcripts showing he couldn't recall Megaspeed details, and board investigations (Bloomberg, Dec 5). The DOJ says it has no evidence of a crime. CEO-exit odds rose 14-20 pts this week; at a 5% founder-exit impact that's about -1%, against NVDA's -7.7% vs SPY this week. Priced in.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7287079": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Huang is under congressional fire: a combative public Senate hearing Dec 3, House transcripts showing he couldn't recall Megaspeed details, and board investigations (Bloomberg, Dec 5). The DOJ says it has no evidence of a crime. CEO-exit odds rose 14-20 pts this week; at a 5% founder-exit impact that's about -1%, against NVDA's -7.7% vs SPY this week. Priced in.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7390308": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Huang is under congressional fire: a combative public Senate hearing Dec 3, House transcripts showing he couldn't recall Megaspeed details, and board investigations (Bloomberg, Dec 5). The DOJ says it has no evidence of a crime. CEO-exit odds rose 14-20 pts this week; at a 5% founder-exit impact that's about -1%, against NVDA's -7.7% vs SPY this week. Priced in.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7359054": {
+      "direction": -1,
+      "impact_pct": 0.01,
+      "verdict": "priced-in",
+      "thesis": "Credit-downgrade odds rose 23.5 pts to 80% after the week's financial-reporting revelations; a one-notch downgrade matters little to an equity story already down 23% vs SPY over 30 days.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7359100": {
+      "direction": -1,
+      "impact_pct": 0.02,
+      "verdict": "priced-in",
+      "thesis": "Oracle downgrade odds rose 20.5 pts to 76%; ORCL fell 8.9% vs SPY this week, well beyond the ~0.4% implied. Debt-funded AI capex is already the bear case.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7359076": {
+      "direction": -1,
+      "impact_pct": 0.01,
+      "verdict": "noise",
+      "thesis": "Meta downgrade odds fell; immaterial at Meta's balance-sheet strength.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXTRUMPHUANGMEET-27JAN01-JAN01": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Whether Huang meets Trump is a political sideshow with no clean read-through.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXANTHROPICMILLENNIUM-27-JAN01": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI math-milestone markets; ANT's 37% weekly surge came from its post-IPO rebound and MSCI inclusion, not these.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:4412298": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI math-milestone markets; ANT's 37% weekly surge came from its post-IPO rebound and MSCI inclusion, not these.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:2303886": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Anthropic-vs-OpenAI valuation race follows ANT's own share price; price-derived, not information.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXWAYMOCITY-26DEC-LAS": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "One-city Waymo launch timing is immaterial for Alphabet.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:5176795": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard rank snapshot; immaterial to Alphabet.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:3915301": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "US warships through Hormuz could mean escorts reopening traffic (bearish oil) or escalation (bullish); direction is unclear.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7126287": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "Section 232 aluminum tariff on Canada hits aluminum users, not the retail importers in XRT.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7150916": {
+      "direction": 1,
+      "impact_pct": 0.03,
+      "verdict": "watch",
+      "thesis": "Odds that Take-Two reports 48M+ GTA VI units before 2027 fell 18 pts to 21% on a thin $28K book. Implied about -0.5% for TTWO; the first official sales figure is the catalyst.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXJENSENOUT-26": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Near-dated CEO-exit legs; see the 2027 legs. NVDA already fell 7.7% vs SPY this week.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7287077": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "priced-in",
+      "thesis": "Near-dated CEO-exit legs; see the 2027 legs. NVDA already fell 7.7% vs SPY this week.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:2698814": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Waymo city count is immaterial for Alphabet.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:2698815": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Waymo city count is immaterial for Alphabet.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:5176734": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard snapshot; weak MSFT proxy.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:4412200": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI math milestones; weak MSFT proxy.",
+      "updated": "2026-12-06"
+    },
+    "kalshi:KXOAIHARDWARE-27-EARBUDS": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI hardware rumors are immaterial to MSFT.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:2299960": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Anthropic valuation-touch market follows ANT's own share price.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:3957123": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI IPO timing is a weak MSFT proxy.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:3956999": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI IPO timing is a weak MSFT proxy.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:1345235": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI IPO timing is a weak MSFT proxy.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7359110": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Credit-downgrade odds for small AI-infrastructure names follow their share prices.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7359120": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Credit-downgrade odds for small AI-infrastructure names follow their share prices.",
+      "updated": "2026-12-06"
+    },
+    "polymarket:7359116": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Intel downgrade odds fell; immaterial.",
+      "updated": "2026-12-06"
     }
   },
   "tickers": {
     "NVDA": {
-      "note": "CEO Jensen Huang resigned Nov 12; CFO Colette Kress is interim CEO. Reuters reported the SEC is looking at accounting. Q3 revenue $115.8B (Nov 17). Huang to brief three House panels Dec 1 (closed-door); Senate Banking requested a public hearing Dec 3.",
-      "updated": "2026-11-22"
+      "note": "Huang testified in a closed House session (Dec 1) and a public Senate hearing (Dec 3) over the Megaspeed affair and chip smuggling. DOJ says no evidence of a crime; board investigations and financial-reporting questions continue.",
+      "updated": "2026-12-06"
     },
     "TSLA": {
       "note": "Annual shareholder meeting Dec 3; merger talks with SpaceX run by special committees.",
       "updated": "2026-11-22"
+    },
+    "ANT": {
+      "note": "Anthropic IPO'd Nov 19 at $83; record highs above $120 the week of Dec 3 on MSCI inclusion and coverage starts. A lock-up of up to 303M shares reportedly expires Dec 15.",
+      "updated": "2026-12-06"
     }
   }
 }
