@@ -1,26 +1,26 @@
 {
   "_doc": "Analyst judgments that persist across weekly scans. 'markets' is keyed by the 'key' field in data/latest.json (e.g. 'polymarket:12345', 'kalshi:KXTICKER-26DEC31'): direction (+1 YES is good for the stock or sector ETF, -1 bad), impact_pct (move if YES fully resolves, e.g. 0.06), ticker (override the linked ticker), category (override classification), ignore (true drops the market), verdict (actionable | watch | priced-in | noise | mapping-error), thesis (1-3 sentences), updated (YYYY-MM-DD). by_ticker ({TICKER: {direction, impact_pct}}) sets different values per linked company, e.g. merger target vs acquirer; impact_pct 0 is respected. Market-level direction/impact also apply when the market is netted into a theme. 'themes' is keyed by theme id from themes.json: impact_pct (default for its markets), verdict, thesis, ignore, updated. 'tickers': implied_vol (annualized options-implied vol, e.g. 0.55, replaces realized vol for price bets), next_earnings (YYYY-MM-DD), note.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "themes": {
     "crypto_policy": {
       "verdict": "priced-in",
-      "updated": "2026-12-06",
-      "thesis": "Market-structure law before 2028 fell 5.5 pts to 15.5%, implying -0.3%; BITQ is 6.5% behind SPY this week and 19.7% behind over 30 days, driven by coin prices (BTC dip-to-$40K odds +44 pts)."
+      "updated": "2026-12-13",
+      "thesis": "Market-structure law before 2028 fell 14.5 pts to 13.5% over 30 days, implying -0.9%; BITQ is 8.3% behind SPY over 30 days."
     },
     "defense": {
       "verdict": "priced-in",
-      "updated": "2026-12-06",
-      "thesis": "Ceasefire odds fell again (energy ceasefire by Jun 30, 2027 -16 pts to 45.5%); implied +0.9% for ITA, which beat SPY by 4.0% this week. Priced in."
+      "updated": "2026-12-13",
+      "thesis": "Peace-deal odds slipped 5 pts; implied +0.1% for ITA, which beat SPY by 2.8%."
     },
     "oil_supply": {
       "verdict": "priced-in",
-      "updated": "2026-12-06",
-      "thesis": "Odds of WTI above $90 on Dec 31 rose 14 pts to 46.5% and the Hormuz normalization odds fell; netted +1.0% for XLE, which beat SPY by 2.0% this week. Priced in. The Iran blockade continues ('US announces end of blockade by Dec 31' is at 7%)."
+      "updated": "2026-12-13",
+      "thesis": "WTI above $90 on Dec 31 fell 25 pts to 9%; implied -1.7% for XLE, which fell 5.6% vs SPY this week. Priced in."
     },
     "ai_rules": {
       "verdict": "noise",
-      "updated": "2026-11-22",
-      "thesis": "Federal AI-safety bill before 2027 slipped 5 pts to 6%; implied effect on AIQ is ~0.1%, swamped by the AI-stock selloff."
+      "updated": "2026-12-13",
+      "thesis": "AI regulation before 2027 slipped to 3.6%; immaterial."
     },
     "import_tariffs": {
       "verdict": "mapping-error",
@@ -28,9 +28,9 @@
       "thesis": "Only netted market is a Canadian aluminum tariff ladder, which doesn't map to retail importers."
     },
     "chips_china": {
-      "verdict": "mapping-error",
-      "updated": "2026-11-29",
-      "thesis": "Only netted market was a GPU rental-price index matched on 'H200'; excluded in themes.json."
+      "verdict": "priced-in",
+      "updated": "2026-12-13",
+      "thesis": "Odds that AI-chip export licensing becomes law this year fell 29 pts to 29%; implied +1.5% for SMH, which beat SPY by 4.7% this week."
     }
   },
   "markets": {
@@ -207,36 +207,6 @@
       "thesis": "GTA VI scored 99 on Metacritic on Nov 18 and TTWO rose about 6% that day; the later drop came with the market selloff on launch day. Public news, already traded. Next catalyst: first sales figures.",
       "updated": "2026-11-21"
     },
-    "polymarket:2252540": {
-      "by_ticker": {
-        "TSLA": {
-          "direction": 1,
-          "impact_pct": 0.1
-        },
-        "SPCX": {
-          "direction": -1,
-          "impact_pct": 0.04
-        }
-      },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
-    },
-    "polymarket:3585429": {
-      "by_ticker": {
-        "TSLA": {
-          "direction": 1,
-          "impact_pct": 0.1
-        },
-        "SPCX": {
-          "direction": -1,
-          "impact_pct": 0.04
-        }
-      },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
-    },
     "polymarket:3585430": {
       "by_ticker": {
         "TSLA": {
@@ -248,9 +218,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "polymarket:3585431": {
       "by_ticker": {
@@ -263,9 +233,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "polymarket:3585432": {
       "by_ticker": {
@@ -278,9 +248,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "polymarket:1390948": {
       "direction": 1,
@@ -369,8 +339,8 @@
       "direction": 1,
       "impact_pct": 0.03,
       "verdict": "watch",
-      "thesis": "Odds of GTA Online for VI by Mar 31, 2027 fell 34 pts to 25%. Online is the long-run monetization engine, so a later launch pushes out recurring revenue; at ~3% impact that is about -1%, already covered by TTWO's -4.8% vs the market this week. Next catalyst: Rockstar's Online date or first sales figures.",
-      "updated": "2026-11-22"
+      "thesis": "GTA VI Online by Mar 31, 2027 fell 63 pts over 30 days to 10% on an unconfirmed report (GameGPU) that Rockstar pushed it to mid-2027. Implied about -1.9%, but TTWO is up 4.3% vs SPY over 30 days on the campaign launch. A Rockstar date or Take-Two's next earnings is the catalyst.",
+      "updated": "2026-12-13"
     },
     "polymarket:6919933": {
       "direction": 1,
@@ -390,9 +360,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAR01": {
       "by_ticker": {
@@ -405,9 +375,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27APR01": {
       "by_ticker": {
@@ -420,9 +390,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAY01": {
       "by_ticker": {
@@ -435,9 +405,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-28JAN01": {
       "by_ticker": {
@@ -450,9 +420,9 @@
           "impact_pct": 0.04
         }
       },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     },
     "kalshi:OAIAGI-27": {
       "ignore": true,
@@ -565,21 +535,6 @@
       "verdict": "noise",
       "thesis": "North Dakota annual production is a data-release market; it says little about oil prices or XLE.",
       "updated": "2026-11-29"
-    },
-    "kalshi:KXCOMPANYACTIONMERGER-27-27JAN01": {
-      "by_ticker": {
-        "TSLA": {
-          "direction": 1,
-          "impact_pct": 0.1
-        },
-        "SPCX": {
-          "direction": -1,
-          "impact_pct": 0.04
-        }
-      },
-      "verdict": "watch",
-      "thesis": "At Tesla's Dec 3 meeting, chair Robyn Denholm said 'we have not yet reached agreement, and we cannot guarantee that we will'; CNBC reports a pre-Christmas target. Odds now ~85-93% across dates (+46-54 pts in 30 days). TSLA is up 17% vs SPY in 30 days, so the target side is priced. SPCX is flat vs SPY over 30 days, so the acquirer-dilution leg (~-2% at a 4% impact) is not; last week's flagged SPCX short scored +1.15%. Too small and too noisy for SPCX's daily range to call actionable; a signed ratio above ~3.1 TSLA:SPCX (the market-implied ratio) would widen it.",
-      "updated": "2026-12-06"
     },
     "polymarket:5166847": {
       "ignore": true,
@@ -863,20 +818,6 @@
       "thesis": "Odds that Take-Two reports 48M+ GTA VI units before 2027 fell 18 pts to 21% on a thin $28K book. Implied about -0.5% for TTWO; the first official sales figure is the catalyst.",
       "updated": "2026-12-06"
     },
-    "kalshi:KXJENSENOUT-26": {
-      "direction": -1,
-      "impact_pct": 0.05,
-      "verdict": "priced-in",
-      "thesis": "Near-dated CEO-exit legs; see the 2027 legs. NVDA already fell 7.7% vs SPY this week.",
-      "updated": "2026-12-06"
-    },
-    "polymarket:7287077": {
-      "direction": -1,
-      "impact_pct": 0.05,
-      "verdict": "priced-in",
-      "thesis": "Near-dated CEO-exit legs; see the 2027 legs. NVDA already fell 7.7% vs SPY this week.",
-      "updated": "2026-12-06"
-    },
     "polymarket:2698814": {
       "ignore": true,
       "verdict": "noise",
@@ -948,12 +889,159 @@
       "verdict": "noise",
       "thesis": "Intel downgrade odds fell; immaterial.",
       "updated": "2026-12-06"
+    },
+    "kalshi:KXCOMPANYACTIONMERGER-27-26DEC25": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
+    },
+    "kalshi:KXANTHVSPEND-14DEC26-T50P3": {
+      "ignore": true,
+      "verdict": "mapping-error",
+      "thesis": "Anthropic's share of Vercel AI Gateway spend (a percentage), parsed as a $50.30 ANT share-price level.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:4418514": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI-milestone and chip-announcement markets with no clear read-through to ANT's share price.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:4412299": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI-milestone and chip-announcement markets with no clear read-through to ANT's share price.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:7568816": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI-milestone and chip-announcement markets with no clear read-through to ANT's share price.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:7568817": {
+      "direction": 1,
+      "impact_pct": 0.02,
+      "verdict": "priced-in",
+      "thesis": "OpenAI's Broadcom chip serving a public model before 2028 fell 17.5 pts to 66%; about -0.4% for AVGO, which is up 16.8% vs SPY over 30 days on AI orders.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:7403818": {
+      "direction": -1,
+      "impact_pct": 0.01,
+      "verdict": "noise",
+      "thesis": "Further NVIDIA board turnover is likely and well telegraphed by the Huang probes.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:3746321": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Single-token listing on Coinbase is immaterial.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:6884119": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Huang tabloid leg.",
+      "updated": "2026-12-13"
+    },
+    "kalshi:KXTIMECEO-2026-JHUA": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Magazine award; noise.",
+      "updated": "2026-12-13"
+    },
+    "kalshi:KXIPOOPENAI-27APR01": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "OpenAI IPO timing is a weak MSFT proxy.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:5456805": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Long-dated SpaceX product milestone; small next to the merger break.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:5456804": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Long-dated SpaceX product milestone; small next to the merger break.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:2507003": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Long-dated SpaceX product milestone.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:7359119": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Credit-downgrade odds for small AI-infrastructure names follow their share prices.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:3585429": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
+    },
+    "kalshi:KXCOMPANYACTIONMERGER-27-27JAN01": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
+    },
+    "polymarket:2252540": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
+      "updated": "2026-12-13"
     }
   },
   "tickers": {
     "NVDA": {
-      "note": "Huang testified in a closed House session (Dec 1) and a public Senate hearing (Dec 3) over the Megaspeed affair and chip smuggling. DOJ says no evidence of a crime; board investigations and financial-reporting questions continue.",
-      "updated": "2026-12-06"
+      "note": "Huang testified in a closed House session (Dec 1) and a public Senate hearing (Dec 3) over the Megaspeed affair and chip smuggling. DOJ says no evidence of a crime; board investigations and financial-reporting questions continue. 30-day implied vol ~77 (ThinkOrSwim via CNBC, Dec 9), after touching 90+ in November; realized vol (~103%) is inflated by the Nov 20 crash and rebound.",
+      "updated": "2026-12-13",
+      "implied_vol": 0.77
     },
     "TSLA": {
       "note": "Annual shareholder meeting Dec 3; merger talks with SpaceX run by special committees.",

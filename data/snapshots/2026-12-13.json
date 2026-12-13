@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-13",
+ "generated_at": "2026-12-13T22:53:21.569650Z",
+ "opportunities": [
+  {
+   "key": "kalshi:KXCOMPANYACTIONMERGER-27-27APR01",
+   "ticker": "TSLA",
+   "signal": "event",
+   "question": "Will Tesla or SpaceX announce a definitive, binding agreement for Tesla to acquire SpaceX, SpaceX to acquire Tesla, or the two entities to merge or combine in any structure that results in a transfer of controlling interest or consolidation of the two entities under common corporate ownership before Apr 1, 2027? \u2014 Before Apr 1, 2027",
+   "url": "https://kalshi.com/markets/kxcompanyactionmerger",
+   "platform": "kalshi",
+   "score": 3.316,
+   "stock_side": -1,
+   "stock_price": 349.17,
+   "bench_price": 705.29,
+   "trade_side": null,
+   "entry": null,
+   "market_prob": 0.265
+  },
+  {
+   "key": "polymarket:3585431",
+   "ticker": "TSLA",
+   "signal": "event",
+   "question": "Tesla and SpaceX merger officially announced by February 28, 2027?",
+   "url": "https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-june-30",
+   "platform": "polymarket",
+   "score": 2.809,
+   "stock_side": -1,
+   "stock_price": 349.17,
+   "bench_price": 705.29,
+   "trade_side": null,
+   "entry": null,
+   "market_prob": 0.11
+  },
+  {
+   "key": "polymarket:7003889",
+   "ticker": "TTWO",
+   "signal": "event",
+   "question": "GTA VI Online released by March 31, 2027?",
+   "url": "https://polymarket.com/event/gta-vi-online-released-by",
+   "platform": "polymarket",
+   "score": 1.126,
+   "stock_side": -1,
+   "stock_price": 231.96,
+   "bench_price": 705.29,
+   "trade_side": null,
+   "entry": null,
+   "market_prob": 0.095
+  }
+ ]
+}
