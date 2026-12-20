@@ -1,6 +1,6 @@
 {
   "_doc": "Analyst judgments that persist across weekly scans. 'markets' is keyed by the 'key' field in data/latest.json (e.g. 'polymarket:12345', 'kalshi:KXTICKER-26DEC31'): direction (+1 YES is good for the stock or sector ETF, -1 bad), impact_pct (move if YES fully resolves, e.g. 0.06), ticker (override the linked ticker), category (override classification), ignore (true drops the market), verdict (actionable | watch | priced-in | noise | mapping-error), thesis (1-3 sentences), updated (YYYY-MM-DD). by_ticker ({TICKER: {direction, impact_pct}}) sets different values per linked company, e.g. merger target vs acquirer; impact_pct 0 is respected. Market-level direction/impact also apply when the market is netted into a theme. 'themes' is keyed by theme id from themes.json: impact_pct (default for its markets), verdict, thesis, ignore, updated. 'tickers': implied_vol (annualized options-implied vol, e.g. 0.55, replaces realized vol for price bets), next_earnings (YYYY-MM-DD), note.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "themes": {
     "crypto_policy": {
       "verdict": "priced-in",
@@ -9,13 +9,13 @@
     },
     "defense": {
       "verdict": "priced-in",
-      "updated": "2026-12-13",
-      "thesis": "Peace-deal odds slipped 5 pts; implied +0.1% for ITA, which beat SPY by 2.8%."
+      "updated": "2026-12-20",
+      "thesis": "With NDAA timing set to near-zero impact, the theme is just ceasefire odds drifting lower (-8 pts each), a small positive; ITA is up 6.3% vs SPY over 30 days. Priced in."
     },
     "oil_supply": {
       "verdict": "priced-in",
-      "updated": "2026-12-13",
-      "thesis": "WTI above $90 on Dec 31 fell 25 pts to 9%; implied -1.7% for XLE, which fell 5.6% vs SPY this week. Priced in."
+      "updated": "2026-12-20",
+      "thesis": "Fixed another backwards pattern ('ships transit' is bearish for oil). Hormuz traffic is recovering (22+ ships week of Dec 14 at 56%, +29 pts); XLE is 2.4% behind SPY over 30 days."
     },
     "ai_rules": {
       "verdict": "noise",
@@ -28,9 +28,14 @@
       "thesis": "Only netted market is a Canadian aluminum tariff ladder, which doesn't map to retail importers."
     },
     "chips_china": {
+      "verdict": "actionable",
+      "updated": "2026-12-20",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday."
+    },
+    "cannabis": {
       "verdict": "priced-in",
-      "updated": "2026-12-13",
-      "thesis": "Odds that AI-chip export licensing becomes law this year fell 29 pts to 29%; implied +1.5% for SMH, which beat SPY by 4.7% this week."
+      "updated": "2026-12-20",
+      "thesis": "Rescheduling before 2028 fell 22.5 pts to 48.5%, implying -5.6% for MSOS; MSOS fell 23.2% vs SPY this week. Priced in."
     }
   },
   "markets": {
@@ -219,8 +224,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "polymarket:3585431": {
       "by_ticker": {
@@ -234,8 +239,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "polymarket:3585432": {
       "by_ticker": {
@@ -249,8 +254,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "polymarket:1390948": {
       "direction": 1,
@@ -361,8 +366,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAR01": {
       "by_ticker": {
@@ -376,8 +381,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27APR01": {
       "by_ticker": {
@@ -391,8 +396,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27MAY01": {
       "by_ticker": {
@@ -406,8 +411,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-28JAN01": {
       "by_ticker": {
@@ -421,8 +426,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "kalshi:OAIAGI-27": {
       "ignore": true,
@@ -890,27 +895,6 @@
       "thesis": "Intel downgrade odds fell; immaterial.",
       "updated": "2026-12-06"
     },
-    "kalshi:KXCOMPANYACTIONMERGER-27-26DEC25": {
-      "by_ticker": {
-        "TSLA": {
-          "direction": 1,
-          "impact_pct": 0.1
-        },
-        "SPCX": {
-          "direction": -1,
-          "impact_pct": 0.04
-        }
-      },
-      "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
-    },
-    "kalshi:KXANTHVSPEND-14DEC26-T50P3": {
-      "ignore": true,
-      "verdict": "mapping-error",
-      "thesis": "Anthropic's share of Vercel AI Gateway spend (a percentage), parsed as a $50.30 ANT share-price level.",
-      "updated": "2026-12-13"
-    },
     "polymarket:4418514": {
       "ignore": true,
       "verdict": "noise",
@@ -1003,8 +987,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "kalshi:KXCOMPANYACTIONMERGER-27-27JAN01": {
       "by_ticker": {
@@ -1018,8 +1002,8 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
     },
     "polymarket:2252540": {
       "by_ticker": {
@@ -1033,8 +1017,203 @@
         }
       },
       "verdict": "priced-in",
-      "thesis": "Tesla and SpaceX called off talks on Dec 7 (Tesla filing: no agreement on terms, mainly valuation; Tesla's special committee dissolved). TSLA fell 12.3% that day and is 7.8% behind SPY this week, against about -6.4% implied by the 64-pt drop in the Apr 1 leg at a 10% target impact. Priced in. The scanner's 30-day window still shows TSLA +4.3% vs SPY, but that window starts when odds were already ~72%. The by-2028 legs (62%) and Dan Ives' 25-30% revival odds keep a residual premium; a new filing restarting talks is the catalyst. Lesson: our SPCX acquirer-short calls lost ~12% as SPCX rallied on the break.",
-      "updated": "2026-12-13"
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXCHIPEXPORTLAW-26NOV-27JAN01": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "actionable",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXCHIPEXPORTLAW-26NOV-27MAR01": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "actionable",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXCHIPEXPORTLAW-26NOV-27JUL01": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "actionable",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXCHIPEXPORTLAW-26NOV-28JAN01": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "actionable",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:1426260": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "actionable",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXBILLS-AIO": {
+      "direction": -1,
+      "impact_pct": 0.05,
+      "verdict": "actionable",
+      "thesis": "The Senate passed the AI OVERWATCH, Chip Security and MATCH Acts by unanimous consent early Sunday Dec 20, after the NDAA that carried them stalled; the House votes Monday Dec 21 under suspension (two-thirds needed). Odds of a chip-export law before Mar 1, 2027 jumped 52 pts in one day to 87% (before Jan 1: +34 pts to 52%). SMH last traded Friday, so the weekend move is unpriced. OVERWATCH makes license denials mandatory above performance thresholds (NVDA, AMD); MATCH targets chipmaking-equipment sales (AMAT, LRCX, KLAC, ASML), which carry larger China revenue shares. Wrong if: the House vote fails (pushes to January), a veto (the administration's H200 rule allowed China sales), or desks already discounted it Friday.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-27JAN01": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-27FEB01": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-27MAR01": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-27APR01": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-27MAY01": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-27JUL01": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXNDAA-26JUL-26DEC25": {
+      "direction": 1,
+      "impact_pct": 0.003,
+      "verdict": "noise",
+      "thesis": "FY2027 NDAA stalled: a failed House vote Dec 10 and a 56-42 Senate cloture vote (four short) amid Iran-war divisions and a veto threat. Authorization delays rarely move defense stocks (appropriations and the war matter more), so impact is set near zero.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:KXCOMPANYACTIONMERGER-27-27JAN16": {
+      "by_ticker": {
+        "TSLA": {
+          "direction": 1,
+          "impact_pct": 0.1
+        },
+        "SPCX": {
+          "direction": -1,
+          "impact_pct": 0.04
+        }
+      },
+      "verdict": "priced-in",
+      "thesis": "Talks ended Dec 7. The scanner's TSLA short uses the 30-day window, which starts when merger odds were ~67%; over 7 days TSLA beat SPY by 6.2% while odds slid another 11.5 pts, and last week's flagged TSLA short lost 9.5%. The break is priced; the residual is revival odds (by-2028 leg). Set aside.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:4662700": {
+      "direction": -1,
+      "impact_pct": 0.4,
+      "verdict": "watch",
+      "thesis": "CoreWeave legs disagree: bankruptcy by 2028 rose 8 pts over 30 days to 29.5% while default before 2028 fell 11 pts this week to 18.5%. CRWV rallied 28% vs SPY this week. GPU rental-price markets (H100/H200/B200 December averages) fell 45-56 pts, a pricing headwind for neoclouds worth watching, but nothing here is a clean signal yet.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:7523808": {
+      "direction": -1,
+      "impact_pct": 0.4,
+      "verdict": "watch",
+      "thesis": "CoreWeave legs disagree: bankruptcy by 2028 rose 8 pts over 30 days to 29.5% while default before 2028 fell 11 pts this week to 18.5%. CRWV rallied 28% vs SPY this week. GPU rental-price markets (H100/H200/B200 December averages) fell 45-56 pts, a pricing headwind for neoclouds worth watching, but nothing here is a clean signal yet.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:7150910": {
+      "direction": 0,
+      "impact_pct": 0.0,
+      "verdict": "priced-in",
+      "thesis": "Odds that Take-Two reports 30-33M GTA VI units before 2027 rose to 81% (Take-Two already disclosed 32.5M pre-release sales; third-party estimates run to 60M). TTWO fell 10.8% vs SPY this week on the Online delay report; holiday-quarter results Feb 9 (bookings guide $3.35-3.5B).",
+      "updated": "2026-12-20"
+    },
+    "polymarket:7346358": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard snapshot.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:7346341": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard snapshot.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:6999517": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Huang tabloid leg.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:5176973": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "AI leaderboard snapshot.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:2299961": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Valuation-touch market follows ANT's share price.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:2299962": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Valuation-touch market follows ANT's share price.",
+      "updated": "2026-12-20"
+    },
+    "kalshi:STARSHIPMARS-29DEC31": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Long-dated SpaceX milestone.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:7706412": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Speculative acquihire market; immaterial to Alphabet.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:6993355": {
+      "ignore": true,
+      "verdict": "noise",
+      "thesis": "Short-dated board-turnover leg; noise.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:5999361": {
+      "direction": 1,
+      "impact_pct": 0.03,
+      "verdict": "noise",
+      "thesis": "One bucket of a Q4 deliveries ladder; buckets shift against each other. Deliveries report ~Jan 2.",
+      "updated": "2026-12-20"
+    },
+    "polymarket:7330165": {
+      "direction": 1,
+      "impact_pct": 0.03,
+      "verdict": "watch",
+      "thesis": "Odds NVDA resumes China AI-chip shipments by end-2027 rose 10.5 pts to 50%, at odds with the Senate's chip-export package; if the House passes it, expect this leg to fall.",
+      "updated": "2026-12-20"
     }
   },
   "tickers": {

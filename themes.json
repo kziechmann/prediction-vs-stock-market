@@ -218,9 +218,9 @@
         "ceasefire",
         "\\bpeace",
         "\\blift",
-        "transit calls",
         "returns? to normal",
-        "\\breopen"
+        "\\breopen",
+        "\\btransits?\\b"
       ],
       "impact_pct": 0.04,
       "exclude": [
